@@ -74,7 +74,7 @@ export default function Pricing() {
 
             {/* CTA */}
             <a
-              href="https://kiwify.app/vMNB9p4"
+              href="https://pay.kiwify.com.br/Gkzyy7V"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => fbq('track', 'InitiateCheckout')}
