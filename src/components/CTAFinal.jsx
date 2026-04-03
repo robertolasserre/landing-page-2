@@ -34,7 +34,7 @@ export default function CTAFinal() {
         </div>
 
         <div className="flex flex-col items-center gap-4 mb-12">
-          <a href="https://pay.kiwify.com.br/Gkzyy7V" target="_blank" rel="noopener noreferrer" onClick={() => fbq('track', 'InitiateCheckout')} className="btn-primary text-xl px-10 py-5 rounded-2xl group gap-3">
+          <a href="https://pay.kiwify.com.br/Gkzyy7V" target="_blank" rel="noopener noreferrer" className="btn-primary text-xl px-10 py-5 rounded-2xl group gap-3">
             Começar Agora
             <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
           </a>

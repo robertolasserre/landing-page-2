@@ -77,7 +77,6 @@ export default function Pricing() {
               href="https://pay.kiwify.com.br/Gkzyy7V"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => fbq('track', 'InitiateCheckout')}
               className="inline-flex items-center justify-center w-full py-5 rounded-2xl bg-orange-500 hover:bg-orange-400 text-white font-headline font-black text-sm uppercase tracking-wide transition-all duration-200 glow-orange hover:scale-[1.02] active:scale-[0.98] shadow-[0_8px_30px_rgba(222,115,76,0.35)]"
             >
               Comprar Habilidade com 50% OFF
