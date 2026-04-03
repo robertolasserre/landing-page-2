@@ -30,13 +30,31 @@ const FAQS = [
 
 function FAQItem({ faq, isOpen, onToggle }) {
   return (
-    <div className={`border rounded-xl overflow-hidden transition-all duration-200 ${isOpen ? 'border-orange-500/30 bg-orange-500/5' : 'border-[#3D2218]/50 bg-[#1A0F0A]/30 hover:border-[#5C3525]'}`}>
-      <button className="w-full flex items-center justify-between gap-4 p-5 text-left" onClick={onToggle}>
-        <span className={`font-medium text-sm ${isOpen ? 'text-white' : 'text-white/50'}`}>{faq.q}</span>
-        <ChevronDown size={18} className={`flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-orange-400' : 'text-white/30'}`} />
+    <div
+      className={`rounded-2xl overflow-hidden transition-all duration-300 ${
+        isOpen
+          ? 'glass-orange shadow-[0_0_30px_rgba(232,104,42,0.08)]'
+          : 'glass hover:bg-white/[0.05]'
+      }`}
+    >
+      <button
+        className="w-full flex items-center justify-between gap-4 p-5 text-left"
+        onClick={onToggle}
+      >
+        <span className={`font-medium text-sm transition-colors ${isOpen ? 'text-white' : 'text-white/50'}`}>
+          {faq.q}
+        </span>
+        <ChevronDown
+          size={17}
+          className={`flex-shrink-0 transition-all duration-300 ${
+            isOpen ? 'rotate-180 text-[#E8682A]' : 'text-white/20'
+          }`}
+        />
       </button>
       <div className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-        <p className="px-5 pb-5 text-white/40 text-sm leading-relaxed border-t border-[#3D2218]/30 pt-4">{faq.a}</p>
+        <p className="px-5 pb-5 text-white/40 text-sm leading-relaxed border-t border-white/5 pt-4">
+          {faq.a}
+        </p>
       </div>
     </div>
   )
@@ -48,21 +66,39 @@ export default function FAQ() {
   return (
     <section id="faq" className="relative py-28">
       <div className="max-w-3xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-[#1A0F0A]/50 mb-4">
-            <span className="text-[10px] font-semibold tracking-widest uppercase text-white/40">Dúvidas Frequentes</span>
+
+        {/* Header */}
+        <div className="text-center mb-12 flex flex-col items-center gap-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-white/8">
+            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white/35">FAQ</span>
           </div>
-          <h2 className="font-headline text-4xl md:text-5xl font-semibold text-white tracking-[-0.03em]">Perguntas frequentes</h2>
-          <p className="text-white/30 mt-3 text-sm">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-[-0.035em] text-white">
+            Perguntas frequentes
+          </h2>
+          <p className="text-white/30 text-sm">
             Ainda tem dúvidas?{' '}
-            <a href="https://project-vfzh8.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Fale com a gente</a>
+            <a
+              href="https://project-vfzh8.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#E8682A] hover:text-[#F07840] transition-colors"
+            >
+              Fale com a gente
+            </a>
           </p>
         </div>
+
         <div className="flex flex-col gap-3">
           {FAQS.map((faq, i) => (
-            <FAQItem key={i} faq={faq} isOpen={openIndex === i} onToggle={() => setOpenIndex(openIndex === i ? null : i)} />
+            <FAQItem
+              key={i}
+              faq={faq}
+              isOpen={openIndex === i}
+              onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+            />
           ))}
         </div>
+
       </div>
     </section>
   )

@@ -2,14 +2,16 @@ import { ChevronDown } from 'lucide-react'
 
 export default function SectionArrow({ targetId }) {
   return (
-    <div className="flex justify-center py-8">
+    <div className="flex justify-center py-10">
       <button
         onClick={() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' })}
         className="group flex items-center justify-center"
         aria-label="Próxima seção"
       >
-        <div className="animate-bounce w-9 h-9 rounded-full border border-white/15 group-hover:border-orange-500/40 flex items-center justify-center transition-colors duration-300 group-hover:bg-orange-500/10">
-          <ChevronDown size={16} className="text-white/30 group-hover:text-orange-400 transition-colors" />
+        <div
+          className="animate-bounce w-9 h-9 rounded-full glass border border-white/10 group-hover:border-[#E8682A]/40 flex items-center justify-center transition-all duration-300 group-hover:bg-[#E8682A]/10"
+        >
+          <ChevronDown size={15} className="text-white/20 group-hover:text-[#E8682A] transition-colors" />
         </div>
       </button>
     </div>
